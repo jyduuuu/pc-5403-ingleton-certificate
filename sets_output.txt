@@ -1,0 +1,2 @@
+PASS | 4 named-set expansions, 9 steps each, zero residual
+PASS | 3928 Ing + 599 H(ABCD) >= 0
