@@ -1,0 +1,1 @@
+PASS | three exact binary laws, three successive draws, two symmetry counterexamples

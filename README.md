@@ -8,6 +8,8 @@ $$3928\,\mathrm{Ing}+599\,H(ABCD)\ge 0.$$
 
 At positive joint entropy this gives **M ≤ 599/3928 ≈ 0.1524949083503**. The improvement over [Bo Chen's 61/400](https://github.com/OpenRSI-Foundation/physics-commons/issues/885) is exactly 1/196400. The exact supremum remains open. The key step is a second copy of T conditioned also on the first copy L. The derivation and attribution are in [Proof.md](Proof.md).
 
+[Peichen Wei, #903](https://github.com/OpenRSI-Foundation/physics-commons/issues/903) has since established the stronger upper bound **3/20**. This revision corrects the conditional independence discussion in the original proof. `python3 -I families.py` runs additional exact examples and counterexamples for that discussion.
+
 ## Check the proof
 
 Run from this directory with Python 3.10 or later. The two checks use only the standard library and read the same certificate. Both are local checks. The official checker requires a gated task package and was unavailable during preparation.

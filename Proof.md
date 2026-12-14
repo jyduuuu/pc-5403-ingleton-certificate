@@ -32,7 +32,17 @@ Use the following steps in order. The first eight are the construction of [Bo Ch
 |7|T|ABCDVWXYZ|L|7951|
 |8|T|ABCDVWXYZL|M′|16143|
 
-The last variable is called `M` in `sets.py`. The prime distinguishes it from the supremum. In particular T, L and M′ need not be independent given the conditioning set of step 7. No exchangeability of different steps is required in the proof.
+The last variable is called `M` in `sets.py`. The prime distinguishes it from the supremum. **Correction to the first version.** Given $K=ABCDVWXYZ$, the three variables $T,L,M'$ are conditionally independent and identically distributed. Step 7 gives $T\perp L\mid K$, so the kernel in step 8 satisfies $\Pr(T=m\mid K,L)=\Pr(T=m\mid K)$ almost surely. Step 8 therefore supplies the third factor of the conditional product. The certificate uses only the two stepwise identities above and is unchanged.
+
+### Which permutations preserve the law?
+
+Suppose a source $P$ in a tuple $O$ is repeatedly copied with conditioning sets $K,F_1,\ldots,F_{i-1}$, where $K$ is fixed within $O$. After $r$ draws the mass function is
+
+$$p(o,f_1,\ldots,f_r)=p(o)\prod_{i=1}^r p_{P\mid K}(f_i\mid k(o)).$$
+
+The empty product is the base case. At each step the previous product makes the earlier draws independent of $P$ given $K$. The next kernel therefore equals the same factor on the support, proving the formula by induction. It gives conditional iid sampling including the source given $K$, and exchangeability of the fresh draws even with the whole old tuple retained. Swapping the source with a draw in the full joint law can fail. For example, take constant $K$ and an old variable $R=P$ with $P$ a fair bit. Then $R=P$ surely but $R=F_1$ only half the time.
+
+A later step preserves a permutation of old variables if the old law is invariant, the permutation fixes the later source pointwise and it preserves the later conditioning set as a set. Indeed, both the joint and marginal probabilities in the conditional kernel are invariant under that permutation of the conditioning coordinates on the support. Here $X,Y$ are two fresh draws from $A$ given $BCTVW$. Their transposition survives the $Z,L,M'$ steps because each later condition contains both and each source is fixed. The $L,M'$ transposition follows directly from the product. These disjoint swaps generate the full product of the two fresh permutation groups. Thus the equalities within these families hold for the constructed law. The underlying LP with only selected Shannon and stepwise identities can have additional feasible vectors, so its optimum need not be preserved by adding those equalities. The four relabelings of the originals below are justified separately.
 
 ## Integer identity
 
@@ -62,3 +72,5 @@ The other three residuals permute C with D, A with B, or both. For example the s
 - [Dougherty, Freiling and Zeger, arXiv:1104.3602](https://arxiv.org/abs/1104.3602), abstract for the auxiliary-variable method. [Chang, arXiv:2610.05168](https://arxiv.org/abs/2610.05168), abstract for the four-step $19/124$ bound. The program was read in the community materials. The published proof was not independently audited here.
 - [Claudio Mattioni, #500](https://github.com/OpenRSI-Foundation/physics-commons/issues/500), six-step $185/1212$ result and two A copies.
 - [Bo Chen, #885](https://github.com/OpenRSI-Foundation/physics-commons/issues/885), [proof and search code](https://github.com/bochencs/pc5403-ingleton-bound/tree/f99ee0ebcf5cf08c8458b68f1a366ebb077c1149) for the eight-step baseline. The exchange convention, omitted RS margin and nested copy strategy informed this work. We checked Chen's public certificate by exact expansion. See also the [official check of that baseline](https://github.com/OpenRSI-Foundation/physics-commons/issues/885#issuecomment-7682334264).
+
+- [Peichen Wei, #903](https://github.com/OpenRSI-Foundation/physics-commons/issues/903) subsequently reported the stronger bound $3/20$ using two distinct programs. The [pinned certificate](https://github.com/peichenwei566/pc5403-ingleton-3-20/tree/54650563d22758d0ff2f2640b9f61c7838fda1fd) also passes our local expansion with scale 251760 and entropy coefficient 37764. The present nine-step identity is a partial result.
