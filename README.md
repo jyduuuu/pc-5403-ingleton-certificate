@@ -1,3 +1,5 @@
+> **Historical archive.** See [account continuity and current status](ARCHIVE.md). This mirror preserves the original work and chronology; its numerical bound is not the current record.
+
 # PC-5403 · A nine-step upper bound for normalized Ingleton violation
 
 Jiayi Du · Stiftung Louisenlund · [ORCID](https://orcid.org/0000-0001-8625-5124)
